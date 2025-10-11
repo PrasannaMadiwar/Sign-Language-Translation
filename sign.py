@@ -27,6 +27,7 @@ def predict(image):
     if image is None:
         return ""  
     gray = cv2.resize(image, (64, 64))
+    gray = gray / 64.0
     test =  gray.reshape(1, 64, 64, 3)
     pred = np.argmax(model.predict(test))
     
@@ -41,7 +42,7 @@ def predict(image):
     else:
         return "Not valid"
 
-cap = cv2.VideoCapture(0)
+cap = cv2.VideoCapture(1)
 text = ''
 last_time = 0
 hand_detected = False
@@ -65,6 +66,7 @@ while True:
                 cv2.FONT_HERSHEY_SIMPLEX, 0.6, color, 2)
     
     roi = frame[ROI_TOP:ROI_BOTTOM, ROI_LEFT:ROI_RIGHT]
+
     
     if current_time - last_time >= 1.2:
         if roi.size > 0 and hand_detected:  
