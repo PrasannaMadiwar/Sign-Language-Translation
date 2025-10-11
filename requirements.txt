@@ -1,0 +1,6 @@
+tensorflow==2.19.0
+keras==3.10.0
+numpy
+opencv-python
+h5py==3.14.0
+mediapipe
